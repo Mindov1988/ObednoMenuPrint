@@ -9,7 +9,7 @@ It reads the active dishes straight from the restaurant's online menu
 ([staratakushta.mymenu.bg](https://staratakushta.mymenu.bg/), a WooCommerce shop),
 lays them out on an A4 page with the tavern's logo, and lets staff print it or send it as a PDF.
 
-<p align="center"><img src="docs/sample-menu.png" alt="Sample printed lunch menu" width="420"></p>
+![The app: dish table on the left, live A4 preview on the right](docs/app-screenshot.png)
 
 ## Features
 
@@ -19,6 +19,8 @@ lays them out on an A4 page with the tavern's logo, and lets staff print it or s
 - **Print**: A4, portrait, black and white.
 - **Email**: sends the same page as a PDF attachment to one or more recipients.
 - **Self-installing**: a single `.exe`. It doesn't need .NET or admin rights.
+
+<p align="center"><img src="docs/sample-menu.png" alt="Sample printed lunch menu" width="420"><br><em>The printed page (also the PDF that is emailed)</em></p>
 
 ### Selection rules
 
