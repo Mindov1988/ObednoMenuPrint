@@ -110,6 +110,10 @@ The workflow checks that the tag matches `<Version>`, builds the installer and c
 
 The menu text, categories and UI are in Bulgarian, because the app is made for the restaurant's staff.
 
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
+
 ## License
 
 The source code is released under the [MIT License](LICENSE).

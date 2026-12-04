@@ -56,6 +56,9 @@ Workflow-ът проверява, че тагът съвпада с `<Version>`,
 - `ObednoMenuPrint.exe --send-test` – изпраща менюто със запазените имейл настройки
 - `ObednoMenuPrint.exe --portable` – пуска програмата без инсталиране
 
+## Промени по версии
+Какво е променено във всяка версия: [CHANGELOG.md](CHANGELOG.md) (на английски).
+
 ## Лиценз
 Кодът е с [лиценз MIT](LICENSE).
 
