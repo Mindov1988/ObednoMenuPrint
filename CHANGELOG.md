@@ -9,6 +9,10 @@ Versions 1.0.0–1.0.2 were built before the code moved to GitHub, so only 1.1.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-04
+
+The app itself works the same as in 1.1.0. This release adds automated builds, documentation and a license.
+
 ### Added
 - GitHub Actions workflow that builds the single-file installer on every push and pull request to `main` and uploads it as an artifact.
 - Automatic GitHub releases: pushing a `v*` tag checks it against `<Version>`, builds the installer and creates the release with `ObednoMenu-Setup.exe` attached.
@@ -49,5 +53,6 @@ Versions 1.0.0–1.0.2 were built before the code moved to GitHub, so only 1.1.0
 - Selection rule: desserts are ticked only if they cost under €4 and are not *Сладолед топка* (ice-cream scoop).
 - Self-installing single-file `.exe`, with no .NET or admin rights needed: desktop and Start menu shortcuts, an *Installed apps* entry and uninstall.
 
-[Unreleased]: https://github.com/Mindov1988/ObednoMenuPrint/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/Mindov1988/ObednoMenuPrint/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/Mindov1988/ObednoMenuPrint/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/Mindov1988/ObednoMenuPrint/releases/tag/v1.1.0
