@@ -1,5 +1,6 @@
 # Обедно меню – Старата Къща
 
+[![Build](https://github.com/Mindov1988/ObednoMenuPrint/actions/workflows/build.yml/badge.svg)](https://github.com/Mindov1988/ObednoMenuPrint/actions/workflows/build.yml)
 [![Последна версия](https://img.shields.io/github/v/release/Mindov1988/ObednoMenuPrint?label=%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F)](https://github.com/Mindov1988/ObednoMenuPrint/releases/latest)
 [![Изтегляния](https://img.shields.io/github/downloads/Mindov1988/ObednoMenuPrint/total?label=%D0%B8%D0%B7%D1%82%D0%B5%D0%B3%D0%BB%D1%8F%D0%BD%D0%B8%D1%8F)](https://github.com/Mindov1988/ObednoMenuPrint/releases)
 [![Лиценз: MIT](https://img.shields.io/github/license/Mindov1988/ObednoMenuPrint?label=%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7)](LICENSE)
@@ -37,6 +38,17 @@ dotnet publish -c Release -o ..\Setup
 Публикуваният `ObednoMenuPrint.exe` е самостоятелен (не изисква .NET) и се инсталира сам
 в `%LOCALAPPDATA%\Programs\ObednoMenuPrint` с преки пътища и запис в „Инсталирани приложения“.
 При нова версия вдигни `<Version>` в `ObednoMenuPrint.csproj`.
+
+### Автоматичен build (GitHub Actions)
+При всеки push и pull request към `main` [GitHub Actions](.github/workflows/build.yml) компилира програмата
+и прикача `ObednoMenu-Setup.exe` към изпълнението (Actions → изпълнението → Artifacts).
+
+Нов release: вдигни `<Version>`, комитни и качи таг със същия номер:
+```powershell
+git tag v1.2.0
+git push origin v1.2.0
+```
+Workflow-ът проверява, че тагът съвпада с `<Version>`, прави Setup файла и създава release-а с него.
 
 ## Помощни команди
 - `ObednoMenuPrint.exe --pdf menu.pdf` – записва днешното меню като PDF

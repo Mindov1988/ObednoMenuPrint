@@ -1,0 +1,89 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build installer
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - name: Read version from project
+        id: version
+        shell: pwsh
+        run: |
+          $v = ([xml](Get-Content ObednoMenuPrint.csproj)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
+          "version=$v" >> $env:GITHUB_OUTPUT
+          Write-Host "Project version: $v"
+
+      - name: Tag must match project version
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          $tag = '${{ github.ref_name }}'.TrimStart('v')
+          if ($tag -ne '${{ steps.version.outputs.version }}') {
+            Write-Error "Tag v$tag does not match <Version>${{ steps.version.outputs.version }}</Version> in ObednoMenuPrint.csproj"
+            exit 1
+          }
+
+      # Release конфигурацията задава win-x64, затова restore минава заедно с build
+      - name: Build
+        run: dotnet build -c Release
+
+      - name: Publish single-file installer
+        run: dotnet publish -c Release --no-build -o publish
+
+      - name: Rename to ObednoMenu-Setup.exe
+        shell: pwsh
+        run: |
+          Move-Item publish/ObednoMenuPrint.exe publish/ObednoMenu-Setup.exe
+          $f = Get-Item publish/ObednoMenu-Setup.exe
+          Write-Host ("{0}  v{1}  {2:N1} MB" -f $f.Name, $f.VersionInfo.FileVersion, ($f.Length / 1MB))
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ObednoMenu-Setup-${{ steps.version.outputs.version }}
+          path: publish/ObednoMenu-Setup.exe
+          if-no-files-found: error
+
+  release:
+    name: Create GitHub release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ObednoMenu-Setup-*
+          merge-multiple: true
+
+      - name: Create release with installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha=$(sha256sum ObednoMenu-Setup.exe | cut -d' ' -f1)
+          gh release create "${{ github.ref_name }}" ObednoMenu-Setup.exe \
+            --repo "${{ github.repository }}" \
+            --title "Обедно меню ${{ github.ref_name }}" \
+            --generate-notes \
+            --notes "Изтегли \`ObednoMenu-Setup.exe\` и го пусни. Ако има инсталирана по-стара версия, ще предложи обновяване.
+
+          SHA-256: \`$sha\`"

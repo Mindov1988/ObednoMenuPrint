@@ -1,5 +1,6 @@
 # Lunch Menu – Starata Kashta
 
+[![Build](https://github.com/Mindov1988/ObednoMenuPrint/actions/workflows/build.yml/badge.svg)](https://github.com/Mindov1988/ObednoMenuPrint/actions/workflows/build.yml)
 [![Latest release](https://img.shields.io/github/v/release/Mindov1988/ObednoMenuPrint?label=release)](https://github.com/Mindov1988/ObednoMenuPrint/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Mindov1988/ObednoMenuPrint/total)](https://github.com/Mindov1988/ObednoMenuPrint/releases)
 [![License: MIT](https://img.shields.io/github/license/Mindov1988/ObednoMenuPrint)](LICENSE)
@@ -71,6 +72,19 @@ dotnet publish -c Release -o ..\Setup
 ```
 
 The published `ObednoMenuPrint.exe` is the installer, so you can rename it to `ObednoMenu-Setup.exe`. Raise `<Version>` in `ObednoMenuPrint.csproj` for every release, because the installer uses it to decide whether to update.
+
+### Continuous integration
+
+[GitHub Actions](.github/workflows/build.yml) builds the installer on every push and pull request to `main`. Each run attaches `ObednoMenu-Setup.exe` as a downloadable artifact.
+
+To publish a release, raise `<Version>`, commit, and push a matching tag:
+
+```powershell
+git tag v1.2.0
+git push origin v1.2.0
+```
+
+The workflow checks that the tag matches `<Version>`, builds the installer and creates the GitHub release with `ObednoMenu-Setup.exe` attached.
 
 ## Command-line helpers
 
