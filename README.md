@@ -114,6 +114,10 @@ The menu text, categories and UI are in Bulgarian, because the app is made for t
 
 See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 
+## Contributing
+
+Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to set up, check and submit a change.
+
 ## License
 
 The source code is released under the [MIT License](LICENSE).

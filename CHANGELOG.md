@@ -9,6 +9,9 @@ Versions 1.0.0–1.0.2 were built before the code moved to GitHub, so only 1.1.0
 
 ## [Unreleased]
 
+### Added
+- `CONTRIBUTING.md` with development setup, how to check changes by hand, coding guidelines and the release steps.
+
 ## [1.2.0] - 2026-12-04
 
 The app itself works the same as in 1.1.0. This release adds automated builds, documentation and a license.
