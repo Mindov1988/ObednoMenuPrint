@@ -1,0 +1,14 @@
+# Компилирани файлове
+bin/
+obj/
+publish/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Тестови изходни файлове
+*.pdf
+*.png
+!logo.png
