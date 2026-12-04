@@ -34,3 +34,9 @@ dotnet publish -c Release -o ..\Setup
 - `ObednoMenuPrint.exe --png menu.png` – записва картинка на менюто
 - `ObednoMenuPrint.exe --send-test` – изпраща менюто със запазените имейл настройки
 - `ObednoMenuPrint.exe --portable` – пуска програмата без инсталиране
+
+## Лиценз
+Кодът е с [лиценз MIT](LICENSE).
+
+Името и логото на **Механа „Старата Къща“** (`logo.png`, `app.ico` и логото в `docs/sample-menu.png`) са собственост на ресторанта.
+Лицензът MIT не важи за тях. Ако ползваш проекта за друго заведение, смени ги със свои.

@@ -86,3 +86,9 @@ The published `ObednoMenuPrint.exe` is the installer, so you can rename it to `O
 | `Installer.cs` | Self-install, update, shortcuts and uninstall, per user and without admin rights |
 
 The menu text, categories and UI are in Bulgarian, because the app is made for the restaurant's staff.
+
+## License
+
+The source code is released under the [MIT License](LICENSE).
+
+The **Mehana "Starata Kashta" name and logo** (`logo.png`, `app.ico`, and the logo in `docs/sample-menu.png`) belong to the restaurant. The MIT License does not cover them. If you reuse this project for another venue, replace them with your own.
