@@ -12,3 +12,4 @@ publish/
 *.pdf
 *.png
 !logo.png
+!docs/*.png
