@@ -1,5 +1,12 @@
 # Lunch Menu – Starata Kashta
 
+[![Latest release](https://img.shields.io/github/v/release/Mindov1988/ObednoMenuPrint?label=release)](https://github.com/Mindov1988/ObednoMenuPrint/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Mindov1988/ObednoMenuPrint/total)](https://github.com/Mindov1988/ObednoMenuPrint/releases)
+[![License: MIT](https://img.shields.io/github/license/Mindov1988/ObednoMenuPrint)](LICENSE)
+[![.NET 9](https://img.shields.io/badge/.NET-9.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/download/dotnet/9.0)
+[![Platform: Windows](https://img.shields.io/badge/platform-Windows-0078D6?logo=windows&logoColor=white)](#installation)
+[![Last commit](https://img.shields.io/github/last-commit/Mindov1988/ObednoMenuPrint)](https://github.com/Mindov1988/ObednoMenuPrint/commits/main)
+
 **English** | [Български](README.bg.md)
 
 A small Windows desktop app (.NET 9, WinForms) that prints and emails the daily lunch menu of
